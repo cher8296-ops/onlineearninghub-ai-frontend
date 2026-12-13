@@ -128,16 +128,16 @@ test("all seven creator niche actions open the AI planner with a relevant prompt
 test("Video Studio opens from workspace navigation and exposes production planning controls", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /Video Studio/ }).click();
-  await expect(page.getByRole("heading", { name: "FlowChera21 Video Studio" })).toBeVisible();
-  await expect(page.getByText(/Create MP4 on the server/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI Earning Wollega Video Studio" })).toBeVisible();
+  await expect(page.getByText(/MP4 server renderer|Create MP4 on the server/i)).toBeVisible();
   await expect(page.getByLabel("Video topic")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Scene storyboard" })).toBeVisible();
 });
 
 test("standalone Video Studio page loads independently with language controls", async ({ page }) => {
   await page.goto("https://flowchera21-video-studio.onrender.com/", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveTitle(/FlowChera21 Video Studio/);
-  await expect(page.getByRole("heading", { name: "FlowChera21 Video Studio" })).toBeVisible();
+  await expect(page).toHaveTitle(/AI Earning Wollega Video Studio/);
+  await expect(page.getByRole("heading", { name: "AI Earning Wollega Video Studio" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Main website/ })).toHaveAttribute("href", "https://www.flowchera21.bg5.net/");
   await expect(page.getByLabel("Video language")).toBeVisible();
 });
@@ -147,11 +147,11 @@ test("Video Studio supports Afaan Oromoo, English and Amharic in the standalone 
   await page.goto("https://flowchera21-video-studio.onrender.com/", { waitUntil: "domcontentloaded" });
   const interfaceLanguage = page.getByLabel("Interface language");
   await interfaceLanguage.selectOption("am");
-  await expect(page.getByRole("heading", { name: "FlowChera21 ቪዲዮ ስቱዲዮ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI Earning Wollega ቪዲዮ ስቱዲዮ" })).toBeVisible();
   await expect(page.getByLabel("የቪዲዮ ርዕስ")).toBeVisible();
   await expect(page.getByLabel("የቪዲዮ ቋንቋ")).toHaveValue("am");
   await interfaceLanguage.selectOption("om");
-  await expect(page.getByRole("heading", { name: "FlowChera21 Video Studio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI Earning Wollega Video Studio" })).toBeVisible();
   await expect(page.getByLabel("Mata-duree viidiyoo")).toBeVisible();
   await interfaceLanguage.selectOption("en");
   await expect(page.getByLabel("Video topic")).toBeVisible();
@@ -161,7 +161,7 @@ test("Video Studio renders and downloads a real server MP4 file", async ({ page 
   test.setTimeout(150000);
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /Video Studio/ }).click();
-  await expect(page.getByRole("heading", { name: "FlowChera21 Video Studio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "AI Earning Wollega Video Studio" })).toBeVisible();
   const durations = page.locator(".scene-card input[type='number']");
   const count = await durations.count();
   for (let index = 0; index < count; index++) await durations.nth(index).fill("1");
