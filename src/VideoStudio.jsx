@@ -205,7 +205,7 @@ export default function VideoStudio({ language = "en", onBack, standalone = fals
         <div className="studio-section-head"><h2><Film size={18}/> {labels.scenes}</h2><strong>{Math.floor(totalSeconds/60)}:{String(totalSeconds%60).padStart(2,"0")}</strong></div>
         <div className="scene-list">{scenes.map((scene,index)=><article className="scene-card" key={index}>
           <div className="scene-card-head"><strong>SCENE {String(index+1).padStart(2,"0")}</strong><button type="button" aria-label={(locale === "om" ? "Scene haqi " : locale === "am" ? "ትዕይንት አስወግድ " : "Remove scene ")+(index+1)} onClick={()=>setScenes(current=>current.filter((_,i)=>i!==index))} disabled={scenes.length===1}><Trash2 size={15}/></button></div>
-          <label>{locale === "om" ? "Mata-duree scene" : locale === "am" ? "የትዕይንት ርዕስ" : "Scene title"}<input/ value={scene.title} onChange={e=>updateScene(index,"title",e.target.value)}/></label>
+          <label>{locale === "om" ? "Mata-duree scene" : locale === "am" ? "የትዕይንት ርዕስ" : "Scene title"}<input value={scene.title} onChange={e=>updateScene(index,"title",e.target.value)}/></label>
           <div className="studio-two"><label>{labels.duration}<input type="number" min="1" max="120" value={scene.seconds} onChange={e=>updateScene(index,"seconds",e.target.value)}/></label><label>{labels.visual}<input value={scene.visual} onChange={e=>updateScene(index,"visual",e.target.value)}/></label></div>
           <label>{labels.narration}<textarea rows={2} value={scene.narration} onChange={e=>updateScene(index,"narration",e.target.value)}/></label>
         </article>)}</div>
