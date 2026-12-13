@@ -355,7 +355,30 @@ function App() {
                   {activeTool === "research" && result.data.warning && <div className="research-note"><Globe2 size={15}/> {result.data.warning}</div>}
                   {activeTool === "research" && Array.isArray(result.data.sources) && result.data.sources.length === 0 && !result.data.warning && <div className="research-note"><Globe2 size={15}/> {ui.researchNoSources}</div>}
                   {activeTool === "research" && Array.isArray(result.data.sources) && result.data.sources.some(source => (source?.url?.startsWith("https://") || source?.url?.startsWith("http://"))) && <div className="research-sources"><strong>{ui.sources}</strong>{result.data.sources.filter(source => (source?.url?.startsWith("https://") || source?.url?.startsWith("http://"))).map((source, index) => <a key={source.url || index} href={source.url} target="_blank" rel="noreferrer">{source.title || source.url}</a>)}</div>}
-                  <div className="result-actions"><button type="button" className="secondary-btn" onClick={() => { setResult(null); setPrompt(""); }}> <Plus size={14}/> {ui.newRequest}</button><span>{ui.verifyNote}</span></div>
+                  <div className="result-actions">
+                    {activeTool === "research" && <button type="button" className="secondary-btn" onClick={() => {
+                      const returnedSources = Array.isArray(result.data.sources)
+                        ? result.data.sources.filter(source => typeof source?.url === "string" && (source.url.startsWith("https://") || source.url.startsWith("http://")))
+                        : [];
+                      const reviewPrompt = [
+                        "Perform a rigorous fact-check and quality audit of the complete research report below. Identify unsupported claims, missing evidence, factual errors, outdated information, and geographic or eligibility limitations. Use official sources where possible; never invent citations. Provide a five-column table: original claim, problem, official evidence/source needed, correction, and severity. Clearly mark anything you cannot verify.",
+                        `Original research request:\\n${result.data.topic || prompt}`,
+                        `Complete research report:\\n${result.text}`,
+                        result.data.warning ? `Research limitation:\\n${result.data.warning}` : "",
+                        returnedSources.length ? `Sources returned by Research:\\n${returnedSources.map(source => `- ${source.title || source.url}: ${source.url}`).join("\\n")}` : "No source URLs were returned by the Research tool. Treat factual claims as unverified unless independently checked."
+                      ].filter(Boolean).join("\\n\\n");
+                      setActiveTool("check");
+                      setPrompt(reviewPrompt);
+                      setResult(null);
+                      setError("");
+                      setCopied(false);
+                      setView("workspace");
+                      setMobileNav(false);
+                    }}>
+                      <Clipboard size={14}/> {language === "om" ? "Qorannoo kana sakatta'i" : language === "am" ? "ይህን ጥናት ገምግም" : "Review this research"}
+                    </button>}
+                    <button type="button" className="secondary-btn" onClick={() => { setResult(null); setPrompt(""); }}> <Plus size={14}/> {ui.newRequest}</button><span>{ui.verifyNote}</span>
+                  </div>
                 </div>}
               </section>
 

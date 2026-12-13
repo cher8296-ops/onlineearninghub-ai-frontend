@@ -25,7 +25,11 @@ jobs:
         run: npm install --no-save @playwright/test
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Run pull request branch checks
+        if: github.event_name == 'pull_request'
+        run: npx playwright test --config=playwright.pr.config.js
       - name: Run production responsive and UI checks
+        if: github.event_name != 'pull_request'
         run: npx playwright test
       - name: Upload failure traces
         if: failure()
