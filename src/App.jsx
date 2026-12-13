@@ -61,7 +61,7 @@ function App() {
   });
   const [apiStatus, setApiStatus] = useState("checking");
   const [language, setLanguage] = useState(() => { try { return ["om","am"].includes(localStorage.getItem(LANGUAGE_KEY)) ? localStorage.getItem(LANGUAGE_KEY) : "en"; } catch { return "en"; } });
-  const ui = language === "am" ? { ...UI_TEXT.en, ...UI_TEXT.am } : UI_TEXT[language] || UI_TEXT.en;\n  useEffect(() => { document.documentElement.lang = language === "om" ? "om" : language === "am" ? "am" : "en"; document.title = language === "om" ? "AI Wollega | Iddoo Hojii AI" : language === "am" ? "AI Wollega | የAI የሥራ ቦታ" : "AI Wollega | FlowChera21"; }, [language]);
+  const ui = language === "am" ? { ...UI_TEXT.en, ...UI_TEXT.am } : UI_TEXT[language] || UI_TEXT.en;\n  useEffect(() => { document.documentElement.lang = language === "om" ? "om" : language === "am" ? "am" : "en"; document.title = language === "om" ? "AI Wollega | Iddoo Hojii AI" : language === "am" ? "AI Wollega | የAI የሥራ ቦታ" : "AI Wollega | AI Workspace"; }, [language]);
   const toolDisplay = language === "om" ? OR_TOOL_DISPLAY[activeTool] : language === "am" ? AM_TOOL_DISPLAY[activeTool] : null;
   const toolLabels = language === "om" ? OR_TOOL_LABELS : language === "am" ? AM_TOOL_LABELS : null;
   const [history, setHistory] = useState(readHistory);
@@ -279,7 +279,7 @@ function App() {
         </div>
       </aside>
 
-      {mobileNav && <button className="mobile-scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation"/>}
+      {mobileNav && <button className="mobile-scrim" onClick={() => setMobileNav(false)} aria-label={language === "om" ? "Navigeshinii cufi" : language === "am" ? "ምናሌውን ዝጋ" : "Close navigation"}/>}
 
       <main className="main" id="main-content" tabIndex="-1">
         <header className="topbar">
@@ -318,7 +318,7 @@ function App() {
               </section>
 
               <div className="section-heading"><div><span className="section-kicker">{ui.toolkit}</span><h2>{ui.toolkitTitle}</h2></div><span className="section-note">{ui.toolkitNote}</span></div>
-              <section className="tool-grid" aria-label="Choose an AI tool">
+              <section className="tool-grid" aria-label={language === "om" ? "Meeshaa AI filadhu" : language === "am" ? "የAI መሣሪያ ይምረጡ" : "Choose an AI tool"}>
                 {tools.map((tool, index) => {
                   const Icon = tool.icon;
                   return <button key={tool.id} className={`tool-card ${activeTool === tool.id ? "selected" : ""}`} onClick={() => chooseTool(tool.id)}>
@@ -365,11 +365,11 @@ function App() {
               <div className="eyebrow"><span className="eyebrow-mark"/> {ui.historyEyebrow}</div>
               <div className="history-title-row"><div><h1>{ui.historyTitle} <span>{ui.activity.toLowerCase()}.</span></h1><p className="hero-description">{ui.historyDesc}</p></div>{history.length > 0 && <button className="clear-history" onClick={clearHistory}><Trash2 size={15}/> {ui.clearHistory}</button>}</div>
               {history.length === 0 ? <div className="empty-history"><div className="empty-icon"><History size={25}/></div><h2>{ui.emptyTitle}</h2><p>{ui.emptyDesc}</p><button className="generate-btn" onClick={() => setView("workspace")}>{ui.goWorkspace} <ArrowRight size={15}/></button></div> :
-                <div className="history-list">{history.map(item => <article className="history-item" key={item.id}><div className={`history-icon ${tools.find(tool => tool.id === item.toolId)?.tint || "violet"}`}>{(() => { const Icon = tools.find(tool => tool.id === item.toolId)?.icon || Sparkles; return <Icon size={18}/>; })()}</div><div className="history-copy"><div className="history-meta"><strong>{language === "om" ? (toolLabels[item.toolId] || item.toolLabel) : item.toolLabel}</strong><span>{new Date(item.createdAt).toLocaleString()}</span></div><p>{item.prompt}</p><span className="history-preview">{item.text.slice(0, 170)}{item.text.length > 170 ? "…" : ""}</span></div><button className="history-open" onClick={() => openHistoryItem(item)} aria-label="Open saved response"><ArrowUpRight size={17}/></button></article>)}</div>}
+                <div className="history-list">{history.map(item => <article className="history-item" key={item.id}><div className={`history-icon ${tools.find(tool => tool.id === item.toolId)?.tint || "violet"}`}>{(() => { const Icon = tools.find(tool => tool.id === item.toolId)?.icon || Sparkles; return <Icon size={18}/>; })()}</div><div className="history-copy"><div className="history-meta"><strong>{language === "om" || language === "am" ? (toolLabels[item.toolId] || item.toolLabel) : item.toolLabel}</strong><span>{new Date(item.createdAt).toLocaleString()}</span></div><p>{item.prompt}</p><span className="history-preview">{item.text.slice(0, 170)}{item.text.length > 170 ? "…" : ""}</span></div><button className="history-open" onClick={() => openHistoryItem(item)} aria-label="Open saved response"><ArrowUpRight size={17}/></button></article>)}</div>}
             </section>
           )}
 
-          <footer className="footer"><span>© {new Date().getFullYear()} AI Wollega · Powered by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
+          <footer className="footer"><span>© {new Date().getFullYear()} AI Wollega · Powered by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : language === "am" ? "ትምህርት" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : language === "am" ? "ግላዊነት" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : language === "am" ? "ውሎች" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
         </div>
       </main>
     </div>
