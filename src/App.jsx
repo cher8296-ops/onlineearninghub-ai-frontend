@@ -191,7 +191,7 @@ function App() {
   };
 
   const shareSite = async () => {
-    const shareData = { title: "AI Earning Wollega", text: "Create, learn and grow with AI-powered tools from AI Earning Wollega.", url: window.location.href };
+    const shareData = { title: "AI Wollega", text: "Create, learn and grow with AI-powered tools from AI Wollega.", url: window.location.href };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
@@ -232,9 +232,9 @@ function App() {
     <div className={dark ? "app dark" : "app"}>
       <a className="skip-link" href="#main-content">{ui.skip}</a>
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
-        <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Earning Wollega home">
+        <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Wollega home">
           <span className="brand-mark"><Sparkles size={19}/></span>
-          <span className="brand-name">AI Earning Wollega<small>POWERED BY FLOWCHERA21</small></span>
+          <span className="brand-name">AI Wollega<small>POWERED BY FLOWCHERA21</small></span>
           <span className="brand-version">AI</span>
         </button>
 
@@ -282,7 +282,7 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-btn mobile-menu" onClick={() => setMobileNav(true)} aria-label={ui.menuOpen}><Menu size={20}/></button>
-            <div className="breadcrumb"><span>AI Earning Wollega</span><b>/</b><strong>{view === "history" ? ui.activity : (toolLabels ? toolLabels[activeTool] : currentTool.short)}</strong></div>
+            <div className="breadcrumb"><span>AI Wollega</span><b>/</b><strong>{view === "history" ? ui.activity : (toolLabels ? toolLabels[activeTool] : currentTool.short)}</strong></div>
           </div>
           <div className="topbar-right">
             <button className={`service-status ${apiStatus}`} onClick={checkHealth} title={ui.statusCheck} aria-live="polite">
@@ -366,7 +366,7 @@ function App() {
             </section>
           )}
 
-          <footer className="footer"><span>© {new Date().getFullYear()} AI Earning Wollega · Powered by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
+          <footer className="footer"><span>© {new Date().getFullYear()} AI Wollega · Powered by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
         </div>
       </main>
     </div>
