@@ -57,10 +57,10 @@ test("mobile navigation opens and closes", async ({ page }) =>  {
 
 test("SEO metadata and sitemap references are present", async ({ page, request }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveTitle(/FlowChera21/);
+  await expect(page).toHaveTitle(/AI Earning Wollega/);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /index/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.flowchera21.bg5.net/");
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /FlowChera21/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /AI Earning Wollega/);
   const sitemap = await request.get("https://www.flowchera21.bg5.net/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
   const xml = await sitemap.text();
