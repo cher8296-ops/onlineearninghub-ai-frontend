@@ -1,4 +1,4 @@
-# OnlineEarningHub AI — Premium Frontend
+# AI Earning Wollega — Premium AI Workspace
 
 A responsive React + Vite frontend for the existing OnlineEarningHub AI FastAPI service.
 
