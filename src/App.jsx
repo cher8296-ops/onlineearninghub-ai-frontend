@@ -61,7 +61,8 @@ function App() {
   });
   const [apiStatus, setApiStatus] = useState("checking");
   const [language, setLanguage] = useState(() => { try { return ["om","am"].includes(localStorage.getItem(LANGUAGE_KEY)) ? localStorage.getItem(LANGUAGE_KEY) : "en"; } catch { return "en"; } });
-  const ui = language === "am" ? { ...UI_TEXT.en, ...UI_TEXT.am } : UI_TEXT[language] || UI_TEXT.en;\n  useEffect(() => { document.documentElement.lang = language === "om" ? "om" : language === "am" ? "am" : "en"; document.title = language === "om" ? "AI Wollega | Iddoo Hojii AI" : language === "am" ? "AI Wollega | የAI የሥራ ቦታ" : "AI Wollega | AI Workspace"; }, [language]);
+  const ui = language === "am" ? { ...UI_TEXT.en, ...UI_TEXT.am } : UI_TEXT[language] || UI_TEXT.en;
+  useEffect(() => { document.documentElement.lang = language === "om" ? "om" : language === "am" ? "am" : "en"; document.title = language === "om" ? "AI Wollega | Iddoo Hojii AI" : language === "am" ? "AI Wollega | የAI የሥራ ቦታ" : "AI Wollega | AI Workspace"; }, [language]);
   const toolDisplay = language === "om" ? OR_TOOL_DISPLAY[activeTool] : language === "am" ? AM_TOOL_DISPLAY[activeTool] : null;
   const toolLabels = language === "om" ? OR_TOOL_LABELS : language === "am" ? AM_TOOL_LABELS : null;
   const [history, setHistory] = useState(readHistory);
