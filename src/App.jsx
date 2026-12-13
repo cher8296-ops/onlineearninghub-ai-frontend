@@ -358,7 +358,7 @@ function App() {
                   <div className="result-actions">
                     {activeTool === "research" && <button type="button" className="secondary-btn" onClick={() => {
                       const returnedSources = Array.isArray(result.data.sources)
-                        ? result.data.sources.filter(source => typeof source?.url === "string" && /^https?:\\/\\//i.test(source.url))
+                        ? result.data.sources.filter(source => typeof source?.url === "string" && (source.url.startsWith("https://") || source.url.startsWith("http://")))
                         : [];
                       const reviewPrompt = [
                         "Perform a rigorous fact-check and quality audit of the complete research report below. Identify unsupported claims, missing evidence, factual errors, outdated information, and geographic or eligibility limitations. Use official sources where possible; never invent citations. Provide a five-column table: original claim, problem, official evidence/source needed, correction, and severity. Clearly mark anything you cannot verify.",
