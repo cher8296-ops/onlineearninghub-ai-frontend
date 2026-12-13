@@ -65,11 +65,12 @@ test("Research report can be passed intact to the Review tool", async ({ page })
   });
 
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.locator(".nav-list").nth(1).getByRole("button").nth(2).click();
+  await page.getByRole("button", { name: "Research", exact: true }).click();
   await page.locator("#prompt").fill("Research freelance writing platforms for beginners in Ethiopia");
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-section")).toBeVisible();
-  await page.getByRole("button", { name: /Review this research/ }).click();
+  await expect(page.locator(".result-actions button").first()).toContainText("Review this research");
+  await page.locator(".result-actions button").first().click();
   await expect(page.locator("#prompt")).toHaveValue(/Upwork supports Direct to Local Bank in Ethiopia/);
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-content")).toContainText("Review received the complete research report.");
@@ -183,7 +184,7 @@ test("Video Studio opens from workspace navigation and exposes production planni
 
 test("standalone Video Studio page loads independently with language controls", async ({ page }) => {
   await page.goto("https://flowchera21-video-studio.onrender.com/", { waitUntil: "domcontentloaded" });
-  await expect(page).toHaveTitle(/AI Wollega Video Studio/);
+  await expect(page).toHaveTitle(/AI Earning Wollega Video Studio/);
   await expect(page.getByRole("heading", { name: "AI Wollega Video Studio" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Main website/ })).toHaveAttribute("href", "https://www.flowchera21.bg5.net/");
   await expect(page.getByLabel("Video language")).toBeVisible();
