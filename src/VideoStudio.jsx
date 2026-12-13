@@ -13,7 +13,7 @@ const initialScenes = [
 
 export default function VideoStudio({ language = "en", onBack, standalone = false }) {
   const om = language === "om";
-  const [title, setTitle] = useState("FlowChera21 — Your next big idea");
+  const [title, setTitle] = useState("AI Wollega — Your next big idea");
   const [topic, setTopic] = useState("");
   const [locale, setLocale] = useState(language);
   useEffect(() => { setLocale(language); }, [language]);
@@ -49,13 +49,13 @@ export default function VideoStudio({ language = "en", onBack, standalone = fals
       const savedProject = JSON.parse(localStorage.getItem(KEY) || "null");
       if (savedProject) {
         setTitle(savedProject.title || title); setTopic(savedProject.topic || "");
-        setLocale(savedProject.locale || "om"); setFormat(savedProject.format || "long");
+        setLocale(language); setFormat(savedProject.format || "long");
         setVoice(savedProject.voice || "adult-female"); setTone(savedProject.tone || "cinematic");
         setScenes(Array.isArray(savedProject.scenes) && savedProject.scenes.length ? savedProject.scenes : initialScenes);
         setScript(savedProject.script || "");
       }
     } catch {}
-  }, []);
+  }, [language]);
   const save = () => {
     try { localStorage.setItem(KEY, JSON.stringify({ title, topic, locale, format, voice, tone, scenes, script, updatedAt: new Date().toISOString() })); setSaved(true); setNotice(labels.saved); }
     catch { setNotice("Could not save in this browser."); }
@@ -186,7 +186,7 @@ export default function VideoStudio({ language = "en", onBack, standalone = fals
     <div className="studio-warning" role="note"><Film size={18}/><span>{labels.warning}</span></div>
     <div className="studio-grid">
       <section className="studio-card studio-settings">
-        <h2><WandSparkles size={18}/> Project setup</h2>
+        <h2><WandSparkles size={18}/> {locale === "om" ? "Qophii pirojektii" : locale === "am" ? "የፕሮጀክት ዝግጅት" : "Project setup"}</h2>
         <label>{labels.project}<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={120}/></label>
         <label>{labels.topic}<textarea value={topic} onChange={e=>setTopic(e.target.value)} rows={3} placeholder={om ? "Mata-duree fi ergaa ijoo viidiyoo kee..." : "Describe the subject and the key message..."}/></label>
         <div className="studio-two">
@@ -196,20 +196,20 @@ export default function VideoStudio({ language = "en", onBack, standalone = fals
         <label>{labels.voice}<select value={voice} onChange={e=>setVoice(e.target.value)}>{labels.voices.map((v,i)=><option key={i} value={["adult-female","adult-male","young-adult","older-adult","child-role"][i]}>{v}</option>)}</select></label>
         <label>{labels.tone}<select value={tone} onChange={e=>setTone(e.target.value)}>{labels.tones.map((v,i)=><option key={i} value={["cinematic","educational","action-technology","documentary","professional"][i]}>{v}</option>)}</select></label>
         <div className="studio-actions"><button className="generate-btn" disabled={busy || !topic.trim()} onClick={generate}><Sparkles size={16}/>{busy ? labels.generating : labels.generate}</button><button className="secondary-btn" onClick={save}>{labels.save}</button></div>\n        <div className="studio-voice-tools"><button className="secondary-btn" disabled={!voiceReady || voiceBusy || !((script.trim()) || scenes.some(scene => scene.narration.trim())) || voice === "child-role"} onClick={generateVoice}><Mic2 size={16}/>{voiceBusy ? labels.voiceGenerating : labels.voiceGenerate}</button><span>{labels.voiceDisabled}</span></div>\n        <label className="studio-audio-upload">{locale === "om" ? "Sagalee MP3/WAV galchi" : locale === "am" ? "የMP3/WAV ትረካ ጨምር" : "Add narration audio (MP3/WAV)"}
-          <input type="file" accept="audio/*" onChange={event => { const file=event.target.files?.[0]; if(file){ if(audioUrl) URL.revokeObjectURL(audioUrl); setAudioFile(file); setAudioUrl(URL.createObjectURL(file)); setNotice("Narration audio added to this video project."); } }} />
+          <input type="file" accept="audio/*" onChange={event => { const file=event.target.files?.[0]; if(file){ if(audioUrl) URL.revokeObjectURL(audioUrl); setAudioFile(file); setAudioUrl(URL.createObjectURL(file)); setNotice(locale === "om" ? "Sagaleen pirojektii viidiyoo kanaatti dabalameera." : locale === "am" ? "የትረካ ድምፅ ወደዚህ የቪዲዮ ፕሮጀክት ተጨምሯል።" : "Narration audio added to this video project."); } }} />
         </label>
-        {audioUrl && <div className="studio-audio-preview"><audio controls src={audioUrl}/><a href={audioUrl} download="flowchera21-narration.mp3">Download audio</a><button type="button" className="secondary-btn" onClick={()=>{URL.revokeObjectURL(audioUrl);setAudioUrl("");setAudioFile(null);}}>Remove audio</button></div>}
+        {audioUrl && <div className="studio-audio-preview"><audio controls src={audioUrl}/><a href={audioUrl} download="flowchera21-narration.mp3">{locale === "om" ? "Sagalee buufadhu" : locale === "am" ? "ድምፅ አውርድ" : "Download audio"}</a><button type="button" className="secondary-btn" onClick={()=>{URL.revokeObjectURL(audioUrl);setAudioUrl("");setAudioFile(null);}}>{locale === "om" ? "Sagalee haqi" : locale === "am" ? "ድምፅ አስወግድ" : "Remove audio"}</button></div>}
         {notice && <p className="studio-notice" role="status">{notice}</p>}
       </section>
       <section className="studio-card">
         <div className="studio-section-head"><h2><Film size={18}/> {labels.scenes}</h2><strong>{Math.floor(totalSeconds/60)}:{String(totalSeconds%60).padStart(2,"0")}</strong></div>
         <div className="scene-list">{scenes.map((scene,index)=><article className="scene-card" key={index}>
-          <div className="scene-card-head"><strong>SCENE {String(index+1).padStart(2,"0")}</strong><button type="button" aria-label={"Remove scene "+(index+1)} onClick={()=>setScenes(current=>current.filter((_,i)=>i!==index))} disabled={scenes.length===1}><Trash2 size={15}/></button></div>
-          <label>Scene title<input value={scene.title} onChange={e=>updateScene(index,"title",e.target.value)}/></label>
+          <div className="scene-card-head"><strong>SCENE {String(index+1).padStart(2,"0")}</strong><button type="button" aria-label={(locale === "om" ? "Scene haqi " : locale === "am" ? "ትዕይንት አስወግድ " : "Remove scene ")+(index+1)} onClick={()=>setScenes(current=>current.filter((_,i)=>i!==index))} disabled={scenes.length===1}><Trash2 size={15}/></button></div>
+          <label>{locale === "om" ? "Mata-duree scene" : locale === "am" ? "የትዕይንት ርዕስ" : "Scene title"}<input/ value={scene.title} onChange={e=>updateScene(index,"title",e.target.value)}/></label>
           <div className="studio-two"><label>{labels.duration}<input type="number" min="1" max="120" value={scene.seconds} onChange={e=>updateScene(index,"seconds",e.target.value)}/></label><label>{labels.visual}<input value={scene.visual} onChange={e=>updateScene(index,"visual",e.target.value)}/></label></div>
           <label>{labels.narration}<textarea rows={2} value={scene.narration} onChange={e=>updateScene(index,"narration",e.target.value)}/></label>
         </article>)}</div>
-        <div className="studio-render-tools"><button className="secondary-btn" type="button" onClick={exportSubtitles}>Download subtitles (.SRT)</button><button className="generate-btn" onClick={renderVideo} disabled={rendering || !scenes.length}><Film size={16}/>{rendering ? labels.renderingVideo+" "+renderProgress+"%" : labels.renderVideo}</button>{renderedVideoUrl && <button className="secondary-btn" type="button" onClick={downloadRenderedVideo}>{labels.downloadMP4}</button>}{rendering && <progress max="100" value={renderProgress}/>}</div><button className="secondary-btn studio-add" onClick={()=>setScenes(current=>[...current,{title:"New scene",seconds:20,visual:"Describe the shot",narration:"Write the narration"}])}><Plus size={15}/>{labels.add}</button>
+        <div className="studio-render-tools"><button className="secondary-btn" type="button" onClick={exportSubtitles}>{locale === "om" ? "Subtitle buufadhu (.SRT)" : locale === "am" ? "ንዑስ ጽሑፍ አውርድ (.SRT)" : "Download subtitles (.SRT)"}</button><button className="generate-btn" onClick={renderVideo} disabled={rendering || !scenes.length}><Film size={16}/>{rendering ? labels.renderingVideo+" "+renderProgress+"%" : labels.renderVideo}</button>{renderedVideoUrl && <button className="secondary-btn" type="button" onClick={downloadRenderedVideo}>{labels.downloadMP4}</button>}{rendering && <progress max="100" value={renderProgress}/>}</div><button className="secondary-btn studio-add" onClick={()=>setScenes(current=>[...current,{title:locale === "om" ? "Scene haaraa" : locale === "am" ? "አዲስ ትዕይንት" : "New scene",seconds:20,visual:locale === "om" ? "Mulata ibsi" : locale === "am" ? "ምስሉን ይግለጹ" : "Describe the shot",narration:locale === "om" ? "Narration barreessi" : locale === "am" ? "ትረካውን ይጻፉ" : "Write the narration"}])}><Plus size={15}/>{labels.add}</button>
       </section>
     </div>
     <section className="studio-card studio-script"><div className="studio-section-head"><h2><Mic2 size={18}/> {labels.script}</h2><span>{locale.toUpperCase()} · {voice}</span></div><textarea value={script} onChange={e=>{setScript(e.target.value);setSaved(false);}} rows={14} placeholder={om ? "Script AI'n uumame asitti mul'ata; yookaan harkaan barreessi..." : "Your generated script appears here, or write your own..."}/><div className="studio-actions"><button className="generate-btn" onClick={exportBrief}><Download size={16}/>{labels.export}</button><button className="secondary-btn" onClick={save}>{labels.save}</button>{onBack && <button className="secondary-btn" onClick={onBack}><ArrowLeft size={15}/>{labels.back}</button>}</div></section>
