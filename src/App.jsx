@@ -191,7 +191,7 @@ function App() {
   };
 
   const shareSite = async () => {
-    const shareData = { title: "AI Earning Wollega | FlowChera21", text: "A focused AI workspace to plan, write, research and quality-check your work.", url: window.location.href };
+    const shareData = { title: "AI Earning Wollega", text: "Create, learn and grow with AI-powered tools from AI Earning Wollega.", url: window.location.href };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
@@ -234,7 +234,7 @@ function App() {
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
         <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Earning Wollega home">
           <span className="brand-mark"><Sparkles size={19}/></span>
-          <span className="brand-name">AI Earning Wollega<small>BY FLOWCHERA21</small></span>
+          <span className="brand-name">AI Earning Wollega<small>POWERED BY FLOWCHERA21</small></span>
           <span className="brand-version">AI</span>
         </button>
 
@@ -366,7 +366,7 @@ function App() {
             </section>
           )}
 
-          <footer className="footer"><span>© {new Date().getFullYear()} AI Earning Wollega · by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
+          <footer className="footer"><span>© {new Date().getFullYear()} AI Earning Wollega · Powered by FlowChera21</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
         </div>
       </main>
     </div>
