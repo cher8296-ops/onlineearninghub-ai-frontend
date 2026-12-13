@@ -30,6 +30,54 @@ for (const viewport of viewports) {
   });
 }
 
+test("Research report can be passed intact to the Review tool", async ({ page }) => {
+  let reviewPayload = null;
+  await page.route("https://onlineearninghub-ai.onrender.com/**", async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/health") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ status: "healthy", ai_configured: true }) });
+    }
+    if (url.pathname === "/research" && route.request().method() === "POST") {
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          agent: "ResearchAssistant",
+          topic: "Research freelance writing platforms for beginners in Ethiopia",
+          findings: "Upwork supports Direct to Local Bank in Ethiopia. Fiverr payout availability must be checked by country.",
+          sources: [{ title: "Upwork payout methods", url: "https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork" }],
+          research_mode: "Live Google Search grounding",
+          warning: null,
+          model_used: "mock-model",
+          fallback_used: false
+        })
+      });
+    }
+    if (url.pathname === "/check" && route.request().method() === "POST") {
+      reviewPayload = route.request().postDataJSON();
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ agent: "QualityChecker", submitted_work: reviewPayload.description, review: "Review received the complete research report.", model_used: "mock-model", fallback_used: false })
+      });
+    }
+    return route.continue();
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator(".nav-list").nth(1).getByRole("button").nth(2).click();
+  await page.locator("#prompt").fill("Research freelance writing platforms for beginners in Ethiopia");
+  await page.locator(".generate-btn").click();
+  await expect(page.locator(".result-section")).toBeVisible();
+  await page.getByRole("button", { name: /Review this research/ }).click();
+  await expect(page.locator("#prompt")).toContainText("Complete research report");
+  await expect(page.locator("#prompt")).toHaveValue(/Upwork supports Direct to Local Bank in Ethiopia/);
+  await page.locator(".generate-btn").click();
+  await expect(page.locator(".result-content")).toContainText("Review received the complete research report.");
+  expect(reviewPayload.description).toContain("Upwork supports Direct to Local Bank in Ethiopia");
+  expect(reviewPayload.description).toContain("https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork");
+});
+
 test("four AI tool cards are visible and can be selected", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const cards = page.locator(".tool-card");
