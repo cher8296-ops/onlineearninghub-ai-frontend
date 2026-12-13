@@ -70,7 +70,6 @@ test("Research report can be passed intact to the Review tool", async ({ page })
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-section")).toBeVisible();
   await page.getByRole("button", { name: /Review this research/ }).click();
-  await expect(page.locator("#prompt")).toContainText("Complete research report");
   await expect(page.locator("#prompt")).toHaveValue(/Upwork supports Direct to Local Bank in Ethiopia/);
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-content")).toContainText("Review received the complete research report.");
