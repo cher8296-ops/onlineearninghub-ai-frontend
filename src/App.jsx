@@ -106,7 +106,7 @@ function App() {
     try {
       const response = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(60000), cache: "no-store" });
       const health = response.ok ? await response.json() : null;
-      setApiStatus(!response.ok ? "issue" : health?.ai_configured === false ? "not_configured" : "unverified");
+      setApiStatus(!response.ok ? "issue" : health?.ai_configured === false ? "not_configured" : "online");
       setHealthCheckedAt(new Date());
     } catch {
       setApiStatus("issue");
@@ -120,7 +120,7 @@ function App() {
       try {
         const response = await fetch(`${API_BASE}/health`, { signal: AbortSignal.timeout(60000), cache: "no-store" });
         const health = response.ok ? await response.json() : null;
-        if (!cancelled) { setApiStatus(!response.ok ? "issue" : health?.ai_configured === false ? "not_configured" : "unverified"); setHealthCheckedAt(new Date()); }
+        if (!cancelled) { setApiStatus(!response.ok ? "issue" : health?.ai_configured === false ? "not_configured" : "online"); setHealthCheckedAt(new Date()); }
       } catch {
         if (!cancelled) { setApiStatus("issue"); setHealthCheckedAt(new Date()); }
       }
