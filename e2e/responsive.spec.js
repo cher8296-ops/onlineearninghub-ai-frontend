@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const viewports = [
   { name: "mobile-320", width: 320, height: 720 },
@@ -29,6 +30,12 @@ for (const viewport of viewports) {
     expect(overflow.scrollWidth, `Horizontal overflow at ${viewport.name}`).toBeLessThanOrEqual(overflow.width + 1);
   });
 }
+
+test("production CSP allows the MP4 renderer and primary AI API", async () => {
+  const renderConfig = await readFile(new URL("../render.yaml", import.meta.url), "utf8");
+  expect(renderConfig).toContain("https://onlineearninghub-ai.onrender.com");
+  expect(renderConfig).toContain("https://flowchera21-mp4-renderer.onrender.com");
+});
 
 test("Research report can be passed intact to the Review tool", async ({ page }) => {
   let reviewPayload = null;
@@ -69,8 +76,9 @@ test("Research report can be passed intact to the Review tool", async ({ page })
   await page.locator("#prompt").fill("Research freelance writing platforms for beginners in Ethiopia");
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-section")).toBeVisible();
-  await expect(page.locator(".result-actions button").first()).toContainText("Review this research");
-  await page.locator(".result-actions button").first().click();
+  const reviewResearchButton = page.getByRole("button", { name: "Review this research", exact: true });
+  await expect(reviewResearchButton).toBeVisible();
+  await reviewResearchButton.click();
   await expect(page.locator("#prompt")).toHaveValue(/Upwork supports Direct to Local Bank in Ethiopia/);
   await page.locator(".generate-btn").click();
   await expect(page.locator(".result-content")).toContainText("Review received the complete research report.");
