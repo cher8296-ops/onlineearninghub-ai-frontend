@@ -191,7 +191,7 @@ function App() {
   };
 
   const shareSite = async () => {
-    const shareData = { title: "FlowChera21 — AI Earning Hub", text: "A focused AI workspace to plan, write, research and quality-check your work.", url: window.location.href };
+    const shareData = { title: "AI Earning Wollega | FlowChera21", text: "A focused AI workspace to plan, write, research and quality-check your work.", url: window.location.href };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
@@ -232,9 +232,9 @@ function App() {
     <div className={dark ? "app dark" : "app"}>
       <a className="skip-link" href="#main-content">{ui.skip}</a>
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
-        <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="FlowChera21 home">
+        <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Earning Wollega home">
           <span className="brand-mark"><Sparkles size={19}/></span>
-          <span className="brand-name">FlowChera21<small>AI EARNING HUB</small></span>
+          <span className="brand-name">FlowChera21<small>AI EARNING WOLLEGA</small></span>
           <span className="brand-version">AI</span>
         </button>
 
@@ -366,7 +366,7 @@ function App() {
             </section>
           )}
 
-          <footer className="footer"><span>© {new Date().getFullYear()} FlowChera21 · AI Earning Hub</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
+          <footer className="footer"><span>© {new Date().getFullYear()} FlowChera21 · AI Earning Wollega</span><span className="footer-links"><a href="/learn.html">{language === "om" ? "Barnoota" : "Learn"}</a><a href="/about.html">{language === "om" ? "Waa'ee" : "About"}</a><a href="/privacy.html">{language === "om" ? "Dhuunfaa" : "Privacy"}</a><a href="/terms.html">{language === "om" ? "Seera" : "Terms"}</a><a href="https://onlineearninghub-ai.onrender.com/docs" target="_blank" rel="noreferrer">{ui.api}</a></span><span><i/> {ui.footerIndependent} <b>·</b> {ui.footerDisclaimer}</span></footer>
         </div>
       </main>
     </div>
