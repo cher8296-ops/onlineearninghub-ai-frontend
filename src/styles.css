@@ -134,3 +134,17 @@ body.dark .eyebrow,body.dark .tool-open,body.dark .powered-label,body.dark .samp
 .document-empty p{margin:0;font-size:13px}
 .document-error{color:#d66b6b!important;font-size:13px!important}
 @media(max-width:720px){.document-workspace{padding-top:18px}.document-grid{grid-template-columns:1fr}.document-upload-card,.document-privacy,.document-result{padding:18px}.document-result-head{align-items:flex-start;flex-direction:column}.document-actions{width:100%}.document-actions button{flex:1;justify-content:center}.document-output{min-height:220px}}
+
+
+.document-mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.document-mode-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 15px;border:1px solid var(--border,rgba(130,130,150,.25));border-radius:10px;background:var(--panel,rgba(255,255,255,.035));color:inherit;font-weight:700;cursor:pointer}
+.document-mode-tabs button.active{border-color:#8c78ff;background:rgba(140,120,255,.14);color:#8c78ff}
+.spreadsheet-preview{display:grid;gap:18px;min-width:0}
+.spreadsheet-sheet{min-width:0;border:1px solid var(--border,rgba(130,130,150,.2));border-radius:12px;overflow:hidden}
+.spreadsheet-sheet-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;background:rgba(120,120,140,.07)}
+.spreadsheet-sheet-title small{color:var(--muted,#8b8b9b)}
+.spreadsheet-table-wrap{max-width:100%;overflow:auto;overscroll-behavior-x:contain}
+.spreadsheet-table-wrap table{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px}
+.spreadsheet-table-wrap th,.spreadsheet-table-wrap td{min-width:90px;max-width:260px;padding:9px 11px;border:1px solid var(--border,rgba(130,130,150,.16));text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.spreadsheet-table-wrap th{position:sticky;top:0;background:rgba(140,120,255,.12);font-weight:750}
+@media(max-width:520px){.document-mode-tabs button{flex:1;justify-content:center}.spreadsheet-table-wrap th,.spreadsheet-table-wrap td{min-width:75px;padding:8px}}
