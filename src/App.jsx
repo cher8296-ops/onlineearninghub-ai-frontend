@@ -50,23 +50,22 @@ function FlowCheraMark({ className = "" }) {
   return (
     <svg className={`flowchera-mark ${className}`} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="flowchera-gradient" x1="9" y1="8" x2="56" y2="57" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#E4DFFF"/>
-          <stop offset=".48" stopColor="#A99AFF"/>
-          <stop offset="1" stopColor="#65DED0"/>
+        <linearGradient id="flowchera-ribbon" x1="12" y1="49" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#6FE0D2"/>
+          <stop offset=".52" stopColor="#A99AFF"/>
+          <stop offset="1" stopColor="#F2EFFF"/>
         </linearGradient>
-        <linearGradient id="flowchera-line" x1="13" y1="45" x2="51" y2="17" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#8D80F5"/>
-          <stop offset="1" stopColor="#73E1D2"/>
+        <linearGradient id="flowchera-core" x1="17" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F4F0FF"/>
+          <stop offset="1" stopColor="#79E2D5"/>
         </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="25.5" stroke="url(#flowchera-gradient)" strokeOpacity=".24" strokeWidth="1.5"/>
-      <path d="M43.7 15.8A20.3 20.3 0 1 0 48.4 42" stroke="url(#flowchera-gradient)" strokeWidth="4.2" strokeLinecap="round"/>
-      <path d="M18.5 39.5L28 30.2L35.1 35.1L47.5 21.5" stroke="url(#flowchera-line)" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M39.7 21.5H47.5V29.3" stroke="#F8F7FF" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
-      <circle cx="18.5" cy="39.5" r="3.1" fill="#DCD6FF"/>
-      <circle cx="35.1" cy="35.1" r="2.2" fill="#75DED2"/>
-      <path d="M48.8 40.3L51 45.7L56.4 47.9L51 50.1L48.8 55.5L46.6 50.1L41.2 47.9L46.6 45.7L48.8 40.3Z" fill="#F9F8FF"/>
+      <path d="M16 48V20.5C16 17.46 18.46 15 21.5 15H47" stroke="url(#flowchera-ribbon)" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16.5 30.5H39" stroke="url(#flowchera-core)" strokeWidth="5.2" strokeLinecap="round"/>
+      <path d="M19 47C26 46 29.5 39 34 33.5C38.5 28 43 23 51 20" stroke="url(#flowchera-ribbon)" strokeWidth="4.2" strokeLinecap="round"/>
+      <path d="M44.5 19.5H51V26" stroke="#F8F7FF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M48.5 36L50.7 41.3L56 43.5L50.7 45.7L48.5 51L46.3 45.7L41 43.5L46.3 41.3L48.5 36Z" fill="#F8F7FF"/>
+      <circle cx="16" cy="48" r="2.7" fill="#73E0D4"/>
     </svg>
   );
 }
