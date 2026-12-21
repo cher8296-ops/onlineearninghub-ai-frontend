@@ -46,6 +46,25 @@ function extractOutput(data, toolId) {
   return JSON.stringify(data, null, 2);
 }
 
+function FlowCheraMark({ className = "" }) {
+  return (
+    <svg className={`flowchera-mark ${className}`} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="flowchera-gradient" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#D8D0FF"/>
+          <stop offset=".48" stopColor="#A99AFF"/>
+          <stop offset="1" stopColor="#66D8D0"/>
+        </linearGradient>
+      </defs>
+      <path d="M14 18.5C14 15.46 16.46 13 19.5 13H49" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M14 32H39" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M14 45.5H31" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
+      <path d="M47 25.5L50.4 34.1L59 37.5L50.4 40.9L47 49.5L43.6 40.9L35 37.5L43.6 34.1L47 25.5Z" fill="#FFFFFF"/>
+      <circle cx="47" cy="37.5" r="3.2" fill="#8B7AF0"/>
+    </svg>
+  );
+}
+
 function App() {
   const [activeTool, setActiveTool] = useState("plan");
   const [view, setView] = useState("workspace");
@@ -232,7 +251,7 @@ function App() {
       <a className="skip-link" href="#main-content">{ui.skip}</a>
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
         <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Wollega home">
-          <span className="brand-mark"><Sparkles size={19}/></span>
+          <span className="brand-mark"><FlowCheraMark /></span>
           <span className="brand-name">AI Wollega<small>POWERED BY FLOWCHERA21</small></span>
           <span className="brand-version">AI</span>
         </button>
@@ -342,7 +361,7 @@ function App() {
                   </div>
                 </form>
 
-                {busy && <div className="loading-state"><div className="loading-mark"><Sparkles size={21}/></div><strong>{ui.loadingTitle}</strong><span>{ui.loadingDesc}</span><div className="loading-track"><i/></div></div>}
+                {busy && <div className="loading-state"><div className="loading-mark is-searching" role="status" aria-label={ui.working}><FlowCheraMark /></div><strong>{ui.loadingTitle}</strong><span>{ui.loadingDesc}</span><div className="loading-track"><i/></div></div>}
                 {error && <div className="error-box" role="alert"><span className="error-icon">!</span><div><strong>{ui.errorTitle}</strong><p>{error}</p><button type="button" onClick={() => { setError(""); }}>{ui.dismiss}</button></div></div>}
                 {result && !busy && <div className="result-section">
                   <div className="result-heading"><div><div className="result-kicker"><CheckCircle2 size={14}/> {ui.responseReady}</div><h3>{ui.resultTitle}</h3></div><button type="button" className="copy-btn" onClick={() => copyText(result.text)}>{copied ? <Check size={15}/> : <Copy size={15}/>} {copied ? ui.copied : ui.copy}</button></div>
