@@ -29,10 +29,8 @@ const tools = [
 ];
 
 function readHistory() {
-  try {
-    const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    return Array.isArray(value) ? value.slice(0, 12) : [];
-  } catch { return []; }
+  // Keep prompts and AI outputs in React memory only, never browser storage.
+  return [];
 }
 
 function extractOutput(data, toolId) {
@@ -101,10 +99,6 @@ function App() {
   }, [dark]);
 
   useEffect(() => { try { localStorage.setItem(LANGUAGE_KEY, language); } catch {} }, [language]);
-
-  useEffect(() => {
-    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 12))); } catch {}
-  }, [history]);
 
   const checkHealth = async () => {
     setApiStatus("checking");
