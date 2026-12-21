@@ -50,17 +50,23 @@ function FlowCheraMark({ className = "" }) {
   return (
     <svg className={`flowchera-mark ${className}`} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="flowchera-gradient" x1="8" y1="8" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#D8D0FF"/>
+        <linearGradient id="flowchera-gradient" x1="9" y1="8" x2="56" y2="57" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#E4DFFF"/>
           <stop offset=".48" stopColor="#A99AFF"/>
-          <stop offset="1" stopColor="#66D8D0"/>
+          <stop offset="1" stopColor="#65DED0"/>
+        </linearGradient>
+        <linearGradient id="flowchera-line" x1="13" y1="45" x2="51" y2="17" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#8D80F5"/>
+          <stop offset="1" stopColor="#73E1D2"/>
         </linearGradient>
       </defs>
-      <path d="M14 18.5C14 15.46 16.46 13 19.5 13H49" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M14 32H39" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M14 45.5H31" stroke="url(#flowchera-gradient)" strokeWidth="6" strokeLinecap="round"/>
-      <path d="M47 25.5L50.4 34.1L59 37.5L50.4 40.9L47 49.5L43.6 40.9L35 37.5L43.6 34.1L47 25.5Z" fill="#FFFFFF"/>
-      <circle cx="47" cy="37.5" r="3.2" fill="#8B7AF0"/>
+      <circle cx="32" cy="32" r="25.5" stroke="url(#flowchera-gradient)" strokeOpacity=".24" strokeWidth="1.5"/>
+      <path d="M43.7 15.8A20.3 20.3 0 1 0 48.4 42" stroke="url(#flowchera-gradient)" strokeWidth="4.2" strokeLinecap="round"/>
+      <path d="M18.5 39.5L28 30.2L35.1 35.1L47.5 21.5" stroke="url(#flowchera-line)" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M39.7 21.5H47.5V29.3" stroke="#F8F7FF" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="18.5" cy="39.5" r="3.1" fill="#DCD6FF"/>
+      <circle cx="35.1" cy="35.1" r="2.2" fill="#75DED2"/>
+      <path d="M48.8 40.3L51 45.7L56.4 47.9L51 50.1L48.8 55.5L46.6 50.1L41.2 47.9L46.6 45.7L48.8 40.3Z" fill="#F9F8FF"/>
     </svg>
   );
 }
