@@ -46,6 +46,30 @@ function extractOutput(data, toolId) {
   return JSON.stringify(data, null, 2);
 }
 
+function FlowCheraMark({ className = "" }) {
+  return (
+    <svg className={`flowchera-mark ${className}`} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="flowchera-ribbon" x1="12" y1="49" x2="53" y2="14" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#6FE0D2"/>
+          <stop offset=".52" stopColor="#A99AFF"/>
+          <stop offset="1" stopColor="#F2EFFF"/>
+        </linearGradient>
+        <linearGradient id="flowchera-core" x1="17" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F4F0FF"/>
+          <stop offset="1" stopColor="#79E2D5"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 48V20.5C16 17.46 18.46 15 21.5 15H47" stroke="url(#flowchera-ribbon)" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16.5 30.5H39" stroke="url(#flowchera-core)" strokeWidth="5.2" strokeLinecap="round"/>
+      <path d="M19 47C26 46 29.5 39 34 33.5C38.5 28 43 23 51 20" stroke="url(#flowchera-ribbon)" strokeWidth="4.2" strokeLinecap="round"/>
+      <path d="M44.5 19.5H51V26" stroke="#F8F7FF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M48.5 36L50.7 41.3L56 43.5L50.7 45.7L48.5 51L46.3 45.7L41 43.5L46.3 41.3L48.5 36Z" fill="#F8F7FF"/>
+      <circle cx="16" cy="48" r="2.7" fill="#73E0D4"/>
+    </svg>
+  );
+}
+
 function App() {
   const [activeTool, setActiveTool] = useState("plan");
   const [view, setView] = useState("workspace");
@@ -232,7 +256,7 @@ function App() {
       <a className="skip-link" href="#main-content">{ui.skip}</a>
       <aside className={`sidebar ${mobileNav ? "mobile-open" : ""}`}>
         <button className="brand" onClick={() => { setView("workspace"); setMobileNav(false); }} aria-label="AI Wollega home">
-          <span className="brand-mark"><Sparkles size={19}/></span>
+          <span className="brand-mark"><FlowCheraMark /></span>
           <span className="brand-name">AI Wollega<small>POWERED BY FLOWCHERA21</small></span>
           <span className="brand-version">AI</span>
         </button>
@@ -342,7 +366,7 @@ function App() {
                   </div>
                 </form>
 
-                {busy && <div className="loading-state"><div className="loading-mark"><Sparkles size={21}/></div><strong>{ui.loadingTitle}</strong><span>{ui.loadingDesc}</span><div className="loading-track"><i/></div></div>}
+                {busy && <div className="loading-state"><div className="loading-mark is-searching" role="status" aria-label={ui.working}><FlowCheraMark /></div><strong>{ui.loadingTitle}</strong><span>{ui.loadingDesc}</span><div className="loading-track"><i/></div></div>}
                 {error && <div className="error-box" role="alert"><span className="error-icon">!</span><div><strong>{ui.errorTitle}</strong><p>{error}</p><button type="button" onClick={() => { setError(""); }}>{ui.dismiss}</button></div></div>}
                 {result && !busy && <div className="result-section">
                   <div className="result-heading"><div><div className="result-kicker"><CheckCircle2 size={14}/> {ui.responseReady}</div><h3>{ui.resultTitle}</h3></div><button type="button" className="copy-btn" onClick={() => copyText(result.text)}>{copied ? <Check size={15}/> : <Copy size={15}/>} {copied ? ui.copied : ui.copy}</button></div>
