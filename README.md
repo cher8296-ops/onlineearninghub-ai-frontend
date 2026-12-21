@@ -68,9 +68,15 @@ app.add_middleware(
 - Never put `GEMINI_API_KEY` or any provider secret in `.env` variables prefixed with `VITE_`; Vite exposes those values to browser code.
 - Keep provider credentials only in Render backend environment variables.
 - This frontend is a guest-access preview. It does not yet provide user registration, authentication, per-user quotas, billing, durable history, or admin roles.
-- Before a public commercial launch, implement and test authentication, authorization, rate limiting, abuse protection, privacy policy, terms, secure logging, monitoring, backups and payment compliance in the backend.
-- The research endpoint currently reports AI knowledge without live web search unless the backend is upgraded to provide verified sources.
+- The backend currently applies a basic in-memory per-IP rate limit (default: 8 requests per 5 minutes per process). This is not a distributed quota system; limits can differ across multiple instances and reset on restart.
+- Keep privacy and terms accurate as providers, storage, analytics and product features change; obtain jurisdiction-specific legal review before commercial launch.
+- The Research endpoint can use configured live search grounding and may fall back when live search is unavailable. Check each response's live-search status and source links; do not describe a fallback response as live-verified.
 - Review generated content and verify factual claims before relying on them.
+
+## Current operational notes
+- The canonical host used by the site metadata, sitemap and robots file is `https://flowchera21.bg5.net/`.
+- Confirm the preferred host's DNS, TLS and redirect behavior after hosting changes; metadata consistency alone does not prove that the domain is reachable.
+- The rate limiter is process-local and intended as basic abuse protection, not authentication, billing, or a guaranteed per-user quota.
 
 ## API contract expected
 - `GET /health`
