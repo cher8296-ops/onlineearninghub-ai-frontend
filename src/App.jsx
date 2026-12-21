@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import VideoStudio from "./VideoStudio.jsx";
+import DocumentWorkspace from "./DocumentWorkspace.jsx";
 import {
-  ArrowRight, ArrowUpRight, Clapperboard, Check, CheckCircle2, ChevronRight, Clipboard,
+  ArrowRight, ArrowUpRight, Clapperboard, FileText, Check, CheckCircle2, ChevronRight, Clipboard,
   Clock3, Command, FileCheck2, Globe2, History, Layers3, LoaderCircle,
   Menu, Microscope, Moon, PenLine, Plus, RefreshCw, ShieldCheck, Sparkles,
   Sun, WandSparkles, X, Zap, Trash2, Copy, ExternalLink, Share2
@@ -248,6 +249,7 @@ function App() {
             <span className="nav-icon neutral"><Command size={17}/></span><span>{ui.workspace}</span><ChevronRight className="nav-chevron" size={15}/>
           </button>
           <button className={`nav-item ${view === "video" ? "active" : ""}`} onClick={() => { setView("video"); setMobileNav(false); }}><span className="nav-icon neutral"><Clapperboard size={17}/></span><span>{language === "om" ? "Studio Viidiyoo" : language === "am" ? "የቪዲዮ ስቱዲዮ" : "Video Studio"}</span><span className="nav-chevron"><Sparkles size={14}/></span></button>
+          <button className={`nav-item ${view === "documents" ? "active" : ""}`} onClick={() => { setView("documents"); setMobileNav(false); }}><span className="nav-icon neutral"><FileText size={17}/></span><span>{language === "om" ? "Faayilii" : language === "am" ? "ፋይሎች" : "Files"}</span><span className="nav-chevron"><Sparkles size={14}/></span></button>
           <button className={`nav-item ${view === "history" ? "active" : ""}`} onClick={() => { setView("history"); setMobileNav(false); }}>
             <span className="nav-icon neutral"><History size={17}/></span><span>{ui.activity}</span><span className="nav-count">{history.length}</span>
           </button>
@@ -286,7 +288,7 @@ function App() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-btn mobile-menu" onClick={() => setMobileNav(true)} aria-label={ui.menuOpen}><Menu size={20}/></button>
-            <div className="breadcrumb"><span>AI Wollega</span><b>/</b><strong>{view === "history" ? ui.activity : (toolLabels ? toolLabels[activeTool] : currentTool.short)}</strong></div>
+            <div className="breadcrumb"><span>AI Wollega</span><b>/</b><strong>{view === "history" ? ui.activity : view === "documents" ? (language === "om" ? "Faayilii" : language === "am" ? "ፋይሎች" : "Files") : (toolLabels ? toolLabels[activeTool] : currentTool.short)}</strong></div>
           </div>
           <div className="topbar-right">
             <button className={`service-status ${apiStatus}`} onClick={checkHealth} title={ui.statusCheck} aria-live="polite">
@@ -299,7 +301,7 @@ function App() {
         </header>
 
         <div className="content">
-          {view === "video" ? <VideoStudio language={language} onBack={() => setView("workspace")} /> : view === "workspace" ? (
+          {view === "documents" ? <DocumentWorkspace language={language} onBack={() => setView("workspace")} onUseText={(text) => { setActiveTool("write"); setPrompt(text); setResult(null); setError(""); setView("workspace"); }} /> : view === "video" ? <VideoStudio language={language} onBack={() => setView("workspace")} /> : view === "workspace" ? (
             <>
               <section className="hero">
                 <div className="hero-copy">
