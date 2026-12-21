@@ -16,7 +16,7 @@ This document is a product and engineering specification, not a claim that these
 6. Ground answers in the uploaded file and cite page, sheet, slide, row, timestamp, or source segment where possible.
 7. Allow the user to review changes before generating a new file.
 8. Export the result in a supported format and download/share it on the phone.
-9. Delete temporary files automatically and provide a clear delete action.
+9. Delete the uploaded original and all temporary extracted content automatically when processing finishes; do not keep a persistent file history or user file library. Generated output is provided for immediate download and is not retained as a user file.
 
 ## File formats and planned capabilities
 
@@ -66,7 +66,7 @@ HEIC, legacy Office formats, password-protected files, archives, and very large 
 ### Backend
 - Dedicated upload endpoint with strict allowlist, byte-size limits, MIME and magic-byte checks.
 - Random server-side file IDs; never trust user-supplied paths or filenames.
-- Temporary private storage; files must not be exposed through public static URLs.
+- Temporary private storage only; files must not be exposed through public static URLs. Do not implement persistent user file storage or file history.
 - Extraction adapters by file type:
   - PDF: PyMuPDF or pypdf; OCR fallback only for scanned pages.
   - DOCX: python-docx.
@@ -90,7 +90,7 @@ HEIC, legacy Office formats, password-protected files, archives, and very large 
 - Do not send file contents to third-party AI providers without clear disclosure and user consent.
 - Use per-user quotas and authentication before offering durable storage or large uploads.
 - Avoid logging raw file contents; redact sensitive data from operational logs.
-- Define retention period, deletion behavior, backup policy, and a privacy contact before public launch.
+- Uploaded originals and temporary extracted content must be deleted immediately after the requested processing job completes (or after a short, documented cleanup timeout if a job fails). Do not back up uploaded files or extracted content. Generated outputs should be streamed to the user for download and not retained on the server longer than required to complete the response. Clearly disclose any third-party provider processing and its separate retention policy; the app cannot promise deletion from a provider it does not control.
 
 ## Cost-aware rollout
 
@@ -143,7 +143,7 @@ No paid provider or paid infrastructure should be enabled without explicit user 
 ## Decisions required before implementation
 
 - Maximum file size and number of files per request.
-- Whether users need login and persistent file history.
+- No persistent file history or user file storage; uploads are temporary and processed on demand.
 - Retention duration and deletion policy.
 - Which AI providers may receive uploaded content.
 - Whether to keep the first release strictly free with small limits.
@@ -151,4 +151,4 @@ No paid provider or paid infrastructure should be enabled without explicit user 
 
 ## Current status
 
-Planned only. The current public app is not yet a general-purpose file upload, conversion, OCR, spreadsheet, presentation, audio or video processing platform. Do not advertise these capabilities until each phase has been implemented and tested.
+Planned only. Product decision: temporary processing only, with no persistent uploaded-file storage or file history. Uploaded originals and temporary extracted content must be deleted after processing; generated outputs are for immediate user download and should not be retained. The current public app is not yet a general-purpose file upload, conversion, OCR, spreadsheet, presentation, audio or video processing platform. Do not advertise these capabilities until each phase has been implemented and tested.
