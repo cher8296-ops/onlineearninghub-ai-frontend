@@ -148,3 +148,32 @@ body.dark .eyebrow,body.dark .tool-open,body.dark .powered-label,body.dark .samp
 .spreadsheet-table-wrap th,.spreadsheet-table-wrap td{min-width:90px;max-width:260px;padding:9px 11px;border:1px solid var(--border,rgba(130,130,150,.16));text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
 .spreadsheet-table-wrap th{position:sticky;top:0;background:rgba(140,120,255,.12);font-weight:750}
 @media(max-width:520px){.document-mode-tabs button{flex:1;justify-content:center}.spreadsheet-table-wrap th,.spreadsheet-table-wrap td{min-width:75px;padding:8px}}
+
+
+/* International typography and FlowChera21 search identity */
+:root{
+  font-family:"Inter","Noto Sans Ethiopic","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  font-optical-sizing:auto;
+  text-rendering:optimizeLegibility;
+}
+body,button,input,select,textarea{font-family:inherit}
+.brand-name{font-family:"Inter","Noto Sans Ethiopic",system-ui,sans-serif;letter-spacing:-.45px}
+.brand-name small{font-family:"Inter","Noto Sans Ethiopic",system-ui,sans-serif;letter-spacing:1.35px}
+.brand-mark{position:relative;overflow:hidden;background:linear-gradient(145deg,#29254f 0%,#171d38 58%,#153b49 100%);border:1px solid #b8aaff55;box-shadow:0 8px 24px #7665e84a,inset 0 1px #ffffff30}
+.flowchera-mark{display:block;width:100%;height:100%}
+.brand-mark .flowchera-mark{width:31px;height:31px;filter:drop-shadow(0 2px 5px #8e7dff70)}
+.hero h1,.history-title-row h1{font-family:"Inter","Noto Sans Ethiopic",system-ui,sans-serif;letter-spacing:-.04em}
+.hero-description{font-size:14px;line-height:1.8}
+.prompt-wrap textarea{font-family:"Inter","Noto Sans Ethiopic","Noto Sans",system-ui,sans-serif;font-size:14px;line-height:1.75}
+.loading-state{gap:10px;padding-top:28px}
+.loading-state strong{font-family:"Inter","Noto Sans Ethiopic",system-ui,sans-serif;font-size:14px;letter-spacing:-.15px}
+.loading-state>span{font-size:13px}
+.loading-mark.is-searching{position:relative;width:58px;height:58px;border-radius:19px;background:linear-gradient(145deg,#29254f,#17243d 65%,#17404a);border:1px solid #a99aff70;box-shadow:0 12px 32px #7563df32,inset 0 1px #ffffff35;animation:flowchera-pulse 2s ease-in-out infinite}
+.loading-mark.is-searching:before,.loading-mark.is-searching:after{content:"";position:absolute;inset:-6px;border:1px solid #9585f366;border-radius:23px;animation:flowchera-orbit 2.8s linear infinite}
+.loading-mark.is-searching:after{inset:-11px;border-color:#65d8d044;border-radius:26px;animation-direction:reverse;animation-duration:4.2s}
+.loading-mark.is-searching .flowchera-mark{position:relative;z-index:1;width:39px;height:39px;filter:drop-shadow(0 2px 6px #a99aff88)}
+@keyframes flowchera-pulse{0%,100%{transform:translateY(0) scale(1);box-shadow:0 12px 32px #7563df32,inset 0 1px #ffffff35}50%{transform:translateY(-3px) scale(1.045);box-shadow:0 17px 38px #7563df50,inset 0 1px #ffffff45}}
+@keyframes flowchera-orbit{to{transform:rotate(360deg)}}
+.dark .loading-mark.is-searching{background:linear-gradient(145deg,#332c68,#172d42 70%,#17464c)}
+@media(prefers-reduced-motion:reduce){.loading-mark.is-searching,.loading-mark.is-searching:before,.loading-mark.is-searching:after{animation:none!important}.loading-track i{animation:none!important;width:100%}.spin{animation:none!important}}
