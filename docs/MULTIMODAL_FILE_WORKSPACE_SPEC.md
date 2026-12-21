@@ -27,7 +27,7 @@ This document is a product and engineering specification, not a claim that these
 | Presentations | PPTX | Extract slide text, summarize, outline, draft new slides, generate PPTX |
 | Images | JPG, JPEG, PNG, WEBP | Visual question answering, OCR, describe, extract visible tables/text |
 | Audio | MP3, WAV, M4A (subject to codec support) | Transcribe, summarize, translate, create captions |
-| Video | MP4, MOV (subject to codec and size limits) | Extract audio, transcribe, summarize, timestamp key sections; later frame understanding |
+| Video | MP4, MOV (subject to codec and size limits) | Convert formats, compress, resize resolution, trim clips, extract audio, create GIF previews, transcribe, summarize, timestamp key sections, create subtitles; later frame understanding |
 | Phone capture | Camera images and mobile file picker | Scan pages, upload, download, share; use browser-supported capture where available |
 
 HEIC, legacy Office formats, password-protected files, archives, and very large media files should be rejected with a clear explanation until explicitly supported.
@@ -40,6 +40,12 @@ HEIC, legacy Office formats, password-protected files, archives, and very large 
 - "Correct the grammar in this Word document and create a revised DOCX."
 - "Turn these notes into a 10-slide PowerPoint."
 - "Transcribe this video and translate the subtitles into Afaan Oromoo."
+- "Convert this MOV video to MP4 that works on Android and Windows."
+- "Compress this video for sharing while keeping the best practical quality."
+- "Convert this video to MP3."
+- "Make a short GIF from this clip."
+- "Trim this clip from 00:12 to 00:38."
+- "Create SRT subtitles in English and translate them into Afaan Oromoo."
 - "Find every occurrence of this customer name and list the page or sheet."
 - "Check whether the figures in this report agree with the spreadsheet."
 
@@ -79,6 +85,23 @@ HEIC, legacy Office formats, password-protected files, archives, and very large 
 - Output generation through dedicated format adapters.
 - Cleanup job for temporary uploads and generated artifacts.
 
+
+
+### Video conversion and media processing requirements
+
+- Use FFmpeg/ffprobe only when the binaries are available and their versions are checked at startup; fail gracefully when unavailable. Do not assume the Render runtime includes them.
+- Initial conversion targets: MP4 (H.264 video + AAC audio) for broad device compatibility; MOV input where codecs are supported; MP3/WAV audio extraction; GIF preview generation. Additional codecs/containers are opt-in after compatibility tests.
+- Supported operations: container/codec conversion, audio extraction, compression with user-visible quality/size trade-offs, resolution downscaling (never upscale by default), clip trimming by timestamp, and short GIF generation with strict duration/frame-size limits.
+- Subtitle workflow: accept SRT/VTT input, transcribe only when an approved speech-to-text engine is configured, translate captions into English/Afaan Oromoo/Amharic when requested, and export SRT/VTT. Burned-in subtitles are a later option because they require re-encoding.
+- Show source and output formats, duration, resolution, estimated output size when possible, selected quality preset, progress, and clear failure reasons. Never promise an exact output size or lossless quality when re-encoding is used.
+- Preserve aspect ratio, rotation metadata, audio/video synchronization, and subtitle timing. Warn when the chosen output cannot preserve a source feature or codec.
+- Use fixed, allowlisted FFmpeg argument templates; never pass user input to a shell, never use shell=True, and never accept arbitrary command-line flags. Validate timestamps, dimensions, frame rate, duration, and stream metadata.
+- Apply CPU, memory, disk, concurrency, duration, and output-size limits. Terminate timed-out jobs and clean all temporary input, intermediate, and output files on success, failure, cancellation, and timeout.
+- Do not process DRM-protected content or bypass access controls. Users must have rights to process uploaded media.
+- Do not send media to an external transcription/conversion provider unless clearly disclosed and the user consents; disclose that provider retention is outside AI Wollega's direct control.
+- Start with conservative configurable limits on the free service (for example, a small upload cap and short clip duration); determine final limits from real deployment benchmarks rather than advertising a fixed capacity.
+- Run media processing asynchronously only when a reliable queue/worker and temporary storage are available. Until then, reject jobs that exceed safe synchronous limits rather than letting the web service become unresponsive.
+
 ### Security, privacy and abuse prevention
 - Enforce upload limits at the reverse proxy and application layers.
 - Verify actual file signatures; do not trust extension or browser MIME alone.
@@ -117,9 +140,11 @@ No paid provider or paid infrastructure should be enabled without explicit user 
 - Cite slide numbers and image OCR confidence.
 
 ### Phase 4 — Audio and video
-- Audio/video upload with strict size/duration limits.
-- Transcription, timestamps, translation and captions.
+- Audio/video upload with strict size/duration limits and codec inspection.
+- Video conversion: MOV/MP4 input to broadly compatible MP4 output where supported; extract MP3/WAV audio; compress; downscale; trim; create short GIF previews.
+- Transcription, timestamped summaries, translation, and SRT/VTT subtitle generation; burned-in subtitles only after re-encoding tests.
 - Video frame analysis only after compute and provider-cost review.
+- FFmpeg sandboxing, fixed argument templates, timeouts, quotas, progress reporting, and guaranteed temporary-file cleanup.
 
 ### Phase 5 — Cross-file research and verification
 - Ask questions across multiple uploaded files.
@@ -135,6 +160,7 @@ No paid provider or paid infrastructure should be enabled without explicit user 
 - Answers cite correct page/sheet/slide/time references.
 - Spreadsheet totals match deterministic expected values.
 - Output files open in their target applications and preserve content.
+- Video tests cover supported MP4/MOV codecs, MP4 output playback on Android/desktop, audio extraction, compression, aspect-ratio preservation, trim boundaries, GIF duration limits, subtitle timing, audio/video sync, corrupt media rejection, timeout handling, and cleanup after success/failure/cancellation.
 - Temporary files are deleted according to policy.
 - No file content or API secret leaks into public URLs, browser bundles or logs.
 - Concurrent requests respect resource and rate limits.
@@ -147,6 +173,7 @@ No paid provider or paid infrastructure should be enabled without explicit user 
 - Retention duration and deletion policy.
 - Which AI providers may receive uploaded content.
 - Whether to keep the first release strictly free with small limits.
+- Final video upload size, duration, output-size, and concurrent-job limits based on measured free-tier capacity.
 - Whether a future paid plan is allowed and which payment provider is available in Ethiopia.
 
 ## Current status
