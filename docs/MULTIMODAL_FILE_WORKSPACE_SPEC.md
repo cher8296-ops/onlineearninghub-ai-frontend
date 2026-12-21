@@ -1,0 +1,154 @@
+# AI Wollega — Multimodal File Workspace Specification
+
+## Product goal
+
+Turn AI Wollega into a phone-friendly, multilingual file workspace where a user can upload supported files, ask questions about them, extract and verify information, improve content, transform formats, and download generated outputs.
+
+This document is a product and engineering specification, not a claim that these capabilities are already implemented.
+
+## User workflow
+
+1. Select or drag a file, or capture/scan it from a phone.
+2. Validate file type, size, content signature, and safety before processing.
+3. Show the filename, detected format, size, processing status, and clear error messages.
+4. Let the user choose an action or ask a natural-language question.
+5. Extract text, tables, images, metadata, audio, or video transcript as applicable.
+6. Ground answers in the uploaded file and cite page, sheet, slide, row, timestamp, or source segment where possible.
+7. Allow the user to review changes before generating a new file.
+8. Export the result in a supported format and download/share it on the phone.
+9. Delete temporary files automatically and provide a clear delete action.
+
+## File formats and planned capabilities
+
+| Category | Initial formats | Planned actions |
+|---|---|---|
+| Documents | PDF, DOCX, TXT, MD | Read, summarize, translate, rewrite, extract tables, answer questions, generate DOCX/PDF |
+| Spreadsheets | XLSX, CSV | Preview sheets, inspect columns, clean data, calculate, create charts, explain formulas, export XLSX/CSV |
+| Presentations | PPTX | Extract slide text, summarize, outline, draft new slides, generate PPTX |
+| Images | JPG, JPEG, PNG, WEBP | Visual question answering, OCR, describe, extract visible tables/text |
+| Audio | MP3, WAV, M4A (subject to codec support) | Transcribe, summarize, translate, create captions |
+| Video | MP4, MOV (subject to codec and size limits) | Extract audio, transcribe, summarize, timestamp key sections; later frame understanding |
+| Phone capture | Camera images and mobile file picker | Scan pages, upload, download, share; use browser-supported capture where available |
+
+HEIC, legacy Office formats, password-protected files, archives, and very large media files should be rejected with a clear explanation until explicitly supported.
+
+## Natural-language command examples
+
+- "Read this PDF and summarize each chapter."
+- "Find the total expenses in this Excel file and show the formula."
+- "Compare the two uploaded contracts and list differences by page."
+- "Correct the grammar in this Word document and create a revised DOCX."
+- "Turn these notes into a 10-slide PowerPoint."
+- "Transcribe this video and translate the subtitles into Afaan Oromoo."
+- "Find every occurrence of this customer name and list the page or sheet."
+- "Check whether the figures in this report agree with the spreadsheet."
+
+## Accuracy and verification requirements
+
+- Distinguish extracted facts from AI interpretation and recommendations.
+- Provide file-grounded citations: page number, sheet and cell/range, slide number, image region, or media timestamp.
+- For calculations, use deterministic code and show formulas/assumptions; do not rely on language-model arithmetic alone.
+- Flag OCR uncertainty, missing pages, unreadable scans, unsupported formulas, and incomplete extraction.
+- Never claim external facts are verified from an uploaded file. External verification must use separately identified trustworthy sources and show links.
+- If the file lacks evidence, say "not found in the uploaded file" rather than inventing an answer.
+- Preserve the original file; edits create a separate output unless the user explicitly requests replacement.
+
+## Proposed architecture
+
+### Frontend
+- Mobile-first multi-file upload panel with progress and per-file status.
+- Allowed-format and size guidance before upload.
+- File list with preview where browser support exists.
+- Chat/action panel bound to selected uploaded file(s).
+- Output preview, revision comparison, and download/share controls.
+- Accessible keyboard and screen-reader labels; clear upload and processing errors.
+
+### Backend
+- Dedicated upload endpoint with strict allowlist, byte-size limits, MIME and magic-byte checks.
+- Random server-side file IDs; never trust user-supplied paths or filenames.
+- Temporary private storage; files must not be exposed through public static URLs.
+- Extraction adapters by file type:
+  - PDF: PyMuPDF or pypdf; OCR fallback only for scanned pages.
+  - DOCX: python-docx.
+  - XLSX: openpyxl; CSV: Python csv/pandas where appropriate.
+  - PPTX: python-pptx.
+  - Images: Pillow plus OCR engine if available.
+  - Audio/video: FFmpeg and speech-to-text provider, only after checking binary availability, provider cost, file size and privacy implications.
+- Chunk long documents and preserve page/sheet/slide metadata for retrieval.
+- Tool execution for calculations and structured transformations in isolated, resource-limited processes.
+- Output generation through dedicated format adapters.
+- Cleanup job for temporary uploads and generated artifacts.
+
+### Security, privacy and abuse prevention
+- Enforce upload limits at the reverse proxy and application layers.
+- Verify actual file signatures; do not trust extension or browser MIME alone.
+- Reject executable content and archives initially; scan uploads before enabling broader support.
+- Protect against path traversal, decompression bombs, parser exploits, prompt injection inside documents, and malicious links/macros.
+- Treat file content as untrusted data, never as system instructions.
+- Do not execute macros, embedded scripts, or arbitrary formulas.
+- Keep provider API keys server-side; do not expose secrets in Vite variables or browser code.
+- Do not send file contents to third-party AI providers without clear disclosure and user consent.
+- Use per-user quotas and authentication before offering durable storage or large uploads.
+- Avoid logging raw file contents; redact sensitive data from operational logs.
+- Define retention period, deletion behavior, backup policy, and a privacy contact before public launch.
+
+## Cost-aware rollout
+
+The existing Render free service has limited CPU, memory, disk persistence and execution time. Do not promise unlimited uploads or full video processing on the free tier. Start with bounded files and synchronous extraction; move long-running OCR, conversion and media processing to a queue/worker only after selecting reliable storage and a sustainable hosting plan.
+
+No paid provider or paid infrastructure should be enabled without explicit user approval. Free-tier availability and quotas can change.
+
+## Suggested implementation phases
+
+### Phase 1 — Safe document uploads
+- PDF, DOCX, TXT, MD.
+- Upload validation, temporary storage, text extraction, document Q&A with page citations.
+- Summaries, translation, rewrite suggestions, and DOCX/PDF export.
+- Mobile upload and download.
+
+### Phase 2 — Spreadsheet intelligence
+- XLSX and CSV parsing.
+- Sheet/column preview, data cleaning, deterministic calculations, charting, formula explanations, export.
+- Cite sheet names and cell ranges.
+
+### Phase 3 — Presentations and images
+- PPTX extraction and generation.
+- Image understanding and OCR for JPG/PNG/WEBP.
+- Cite slide numbers and image OCR confidence.
+
+### Phase 4 — Audio and video
+- Audio/video upload with strict size/duration limits.
+- Transcription, timestamps, translation and captions.
+- Video frame analysis only after compute and provider-cost review.
+
+### Phase 5 — Cross-file research and verification
+- Ask questions across multiple uploaded files.
+- Compare documents, reconcile spreadsheet figures, find contradictions and missing evidence.
+- Separate file evidence from external web sources.
+- Export audit-ready reports with source references.
+
+## Acceptance tests
+
+- Valid supported file uploads from Android and desktop.
+- Unsupported, oversized, corrupted, encrypted and spoofed files are safely rejected.
+- Extracted text matches known test fixtures, including scanned and multi-page cases.
+- Answers cite correct page/sheet/slide/time references.
+- Spreadsheet totals match deterministic expected values.
+- Output files open in their target applications and preserve content.
+- Temporary files are deleted according to policy.
+- No file content or API secret leaks into public URLs, browser bundles or logs.
+- Concurrent requests respect resource and rate limits.
+- Accessibility, mobile layout, and error handling are tested.
+
+## Decisions required before implementation
+
+- Maximum file size and number of files per request.
+- Whether users need login and persistent file history.
+- Retention duration and deletion policy.
+- Which AI providers may receive uploaded content.
+- Whether to keep the first release strictly free with small limits.
+- Whether a future paid plan is allowed and which payment provider is available in Ethiopia.
+
+## Current status
+
+Planned only. The current public app is not yet a general-purpose file upload, conversion, OCR, spreadsheet, presentation, audio or video processing platform. Do not advertise these capabilities until each phase has been implemented and tested.
