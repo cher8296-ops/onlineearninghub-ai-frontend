@@ -342,6 +342,28 @@ function App() {
                 </div>
               </section>
 
+              <section className="platform-showcase" aria-label={language === "om" ? "Dandeettii platformii" : language === "am" ? "የመድረኩ ባህሪያት" : "Platform capabilities"}>
+                <div className="platform-showcase-head">
+                  <span className="platform-kicker">FLOWCHERA21 / DIGITAL WORKSPACE</span>
+                  <h2>{language === "om" ? "Hojii addunyaa irratti, bakka tokko irraa." : language === "am" ? "ለዓለም አቀፍ ሥራ፣ በአንድ ቦታ።" : "One workspace. A world of possibility."}</h2>
+                  <p>{language === "om" ? "Meeshaalee walitti hidhaman, afaanota hedduu fi murtii namaan geggeeffamu waliin hojjedhu." : language === "am" ? "በተያያዙ መሣሪያዎች፣ በብዙ ቋንቋዎች እና በሰው የሚመራ ውሳኔ ይስሩ።" : "Work across connected tools, multiple languages and human-led decisions."}</p>
+                </div>
+                <div className="platform-feature-grid">
+                  <article className="platform-feature">
+                    <span className="platform-feature-icon platform-feature-violet"><Globe2 size={19}/></span>
+                    <div><strong>{language === "om" ? "Afaanota hedduu" : language === "am" ? "ብዙ ቋንቋዎች" : "Made for multilingual work"}</strong><p>{language === "om" ? "English · Afaan Oromoo · Afaan Amaaraa" : language === "am" ? "English · Afaan Oromoo · አማርኛ" : "English · Afaan Oromoo · Amharic"}</p></div>
+                  </article>
+                  <article className="platform-feature">
+                    <span className="platform-feature-icon platform-feature-blue"><Layers3 size={19}/></span>
+                    <div><strong>{language === "om" ? "Adeemsa hojii tokko" : language === "am" ? "የተዋሃደ የሥራ ሂደት" : "One connected workflow"}</strong><p>{language === "om" ? "Karoora · Barreessuu · Qorannoo · Sakatta'uu" : language === "am" ? "እቅድ · ጽሑፍ · ምርምር · ግምገማ" : "Plan · Write · Research · Review"}</p></div>
+                  </article>
+                  <article className="platform-feature">
+                    <span className="platform-feature-icon platform-feature-green"><ShieldCheck size={19}/></span>
+                    <div><strong>{language === "om" ? "Murtii itti gaafatamummaa qabu" : language === "am" ? "ኃላፊነት ያለው ውሳኔ" : "Human-led, responsible use"}</strong><p>{language === "om" ? "Deebii AI mirkaneessi; murtii kee ofii keetiin godhi." : language === "am" ? "የAI ውጤትን ያረጋግጡ፤ ውሳኔውን እርስዎ ይወስኑ።" : "Verify AI output. Keep people in control."}</p></div>
+                  </article>
+                </div>
+              </section>
+
               <div className="section-heading"><div><span className="section-kicker">{ui.toolkit}</span><h2>{ui.toolkitTitle}</h2></div><span className="section-note">{ui.toolkitNote}</span></div>
               <section className="tool-grid" aria-label={language === "om" ? "Meeshaa AI filadhu" : language === "am" ? "የAI መሣሪያ ይምረጡ" : "Choose an AI tool"}>
                 {tools.map((tool, index) => {
